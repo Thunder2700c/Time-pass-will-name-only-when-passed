@@ -1,63 +1,46 @@
 # Vice City Extended Engine
 
-A private-development, Android-first reVC-based engine project. Initial performance target: Samsung Galaxy S23 FE (Exynos 2200 / Xclipse 920). Other GPU families are later compatibility targets.
+Android-first reVC-based engine project. Primary validation target: Samsung Galaxy S23 FE (Exynos 2200 / Xclipse 920, arm64-v8a).
 
-## Project status
+## Current status
 
-**Active native gameplay-core development — reVC integration has not started yet.** Project-owned C++ gameplay modules are being implemented and host-tested while the Android upstream source and licensing are audited.
+**Baseline import is being automated now.** The intended foundation is the existing Android reVC port, not a newly invented engine. The repository will receive its source tree and Android build system before gameplay feature integration. No APK has been built or device-tested by this project yet.
 
-## Goals
+## Upstream baseline
 
-- Preserve the original Vice City story, missions, atmosphere, and original cutscene camera direction.
-- Establish a stable Android ARM64 build before expensive feature work.
-- Keep renderer backends modular; profile Vulkan and OpenGL ES on the target device rather than assuming either is faster.
-- Provide scalable Ultra Low and High graphics presets.
-- Add native engine systems: modern character movement, swimming/climbing/crouching, four-direction vehicle aiming, improved vehicle dynamics, contextual NPC/police AI, and persistent companion/character possession.
+- Repository: https://github.com/codepdbh/revc-android-port-evolved
+- Branch: `miami`
+- Pinned source commit at import setup: `e1229d046146843f6f3c78710f7fecb88a796dc5`
+- Android project: `android/launcher`
+- Native engine: `src/`, `vendor/`, root CMake and build configuration
+- The upstream `gamefiles/` directory is deliberately excluded from the import. Do not commit proprietary Vice City game data. Supply game files separately from a legitimate copy.
+- Upstream `LICENSE.md` is included with its MIT-PoU additional provenance and credit conditions. The AI-use record/PR has not been submitted by this agent because it has no write access to the upstream repository. This remains an outstanding compliance action; do not treat the import as cleared for redistribution.
+
+## What this project is building
+
+- Preserve the original Vice City story, missions, atmosphere, music and original cutscene camera direction.
+- Get the untouched Android baseline building and launching before feature changes.
+- Reproduce and diagnose the Samsung Xclipse 920 startup/loading crash before renderer changes.
+- Profile GLES/ANGLE/Vulkan behaviour on-device; do not assume a backend is faster without measurements.
+- Later add scalable Ultra Low and High graphics presets, modern movement, four-direction drive-by aiming, improved vehicle dynamics, contextual NPC/police AI, and persistent character possession.
 - Keep classic Vice City wanted-level escape balance.
-- Preserve existing mission/gameplay behavior while introducing new systems incrementally.
+- Do not claim features are integrated until they run in the actual game.
 
-## First target
+## Milestones
 
-- Device: Samsung Galaxy S23 FE
-- SoC: Exynos 2200
-- GPU: Xclipse 920
-- ABI: Android arm64-v8a
-- Build approach: Android-capable reVC source, subject to source/license audit and reproducible build verification.
+- [x] Repository bootstrap and project requirements.
+- [x] Locate Android-capable upstream engine and identify its Android launcher/build layout.
+- [x] Inspect upstream license; record its extra provenance/credit condition.
+- [ ] Import upstream source tree and submodules (automation committed; awaiting Actions execution).
+- [ ] Build untouched Android ARM64 baseline.
+- [ ] Install and test baseline on S23 FE / Xclipse 920; collect logs, FPS and memory data.
+- [ ] Diagnose/fix baseline crash if reproduced.
+- [ ] Integrate project-owned gameplay modules one at a time, with regression tests.
 
-## Development rules
+## Persistent development log
 
-1. Do not claim a feature is integrated until it is implemented in the engine and tested in-game.
-2. Do not claim an Android build works until an APK is built and launched on a real target device or a documented emulator.
-3. Keep original game assets out of this repository. Users must supply game data from a legitimate copy.
-4. Record the upstream source, commit, license, and exact files for every reused component.
-5. Do not copy assets or code from proprietary games/engines unless their license explicitly permits it.
-6. Keep engine code, game data, and optional user modifications separate.
-7. Never overwrite an upstream feature without documenting compatibility and regression tests.
+Every substantial code/import/build change must be recorded in [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md), including commit, files changed, test status, blockers, and the next exact action. Update this file in the same commit as the work.
 
-## Planned milestones
+## Important truth
 
-- [x] M0 — repository bootstrap and initial architecture
-- [ ] M0.5 — upstream source/license audit (Android fork has no top-level LICENSE; permission remains unresolved)
-- [ ] M1 — build and run an Android reVC baseline on Xclipse 920
-- [x] M2-core — project-owned locomotion state machine prototype (host test passed; not yet wired to game ped)
-- [x] M3-core — four-sector drive-by aim selector prototype (host test passed; not yet wired to vehicle weapon/animation systems)
-- [ ] M2/M3 integration — connect movement and vehicle aiming to reVC gameplay systems
-- [ ] M4 — scalable rendering and Xclipse performance profile
-- [ ] M5 — persistent two-character squad possession prototype integrated with game entities
-- [ ] M6 — selected physics, vehicle and AI upgrades
-- [ ] M7 — mission/story expansion while preserving original missions
-
-## Repository layout
-
-- `docs/` — architecture, source audit, integration notes and test plans
-- `engine/` — project-owned native engine modules
-- `tests/` — unit and integration tests
-- `third_party/` — dependencies only when their licenses and provenance are documented
-
-## Legal and asset note
-
-Grand Theft Auto: Vice City and its original assets are owned by their respective rights holders. This repository does not include Rockstar game data, proprietary assets, or an installer. The reVC ecosystem has multiple forks with different licenses and restrictions; no upstream code is assumed reusable until its exact license and provenance are checked. Private/noncommercial intent does not itself grant copyright permission.
-
-## Current truth
-
-This is the first project bootstrap commit. It is not yet a playable game, an Android APK, or an integrated reVC fork.
+A source import is not a successful build. An APK is not a successful device test. Keep those statuses separate and never claim success without evidence.
