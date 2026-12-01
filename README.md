@@ -49,3 +49,9 @@ A source import is not a successful build. An APK is not a successful device tes
 ## Automation attempt log
 
 - 2026-12-01: First Actions run stopped before source checkout because the branch advanced while the workflow was starting and checkout tried to fetch the earlier event SHA. No upstream files were imported in that run. The workflow now explicitly checks out the current `main` branch before importing. See [the run log](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641761323).
+
+
+## Import automation debugging
+
+- 2026-12-01: GitHub Actions checkout failed because this repository uses Git's SHA-256 object format, while the standard checkout action initialized a SHA-1 client. The upstream source checkout itself was not reached. The import workflow now initializes the target repository with `git init --object-format=sha256` and fetches the current `main` branch manually before copying upstream files.
+- Failed runs: [46641761323](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641761323), [46641804415](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641804415), [46641954640](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641954640), [46641960071](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641960071), [46641966464](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641966464). No complete upstream import or APK has been confirmed by those runs.

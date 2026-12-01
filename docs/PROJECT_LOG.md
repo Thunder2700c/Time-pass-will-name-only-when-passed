@@ -66,3 +66,11 @@ Some individual movement and aiming test programs were compiled in isolation. Ve
 - Correction: pin the first checkout to current branch `main`, then rerun on the next push.
 - Imported files: none from this failed run.
 - APK: not built.
+
+
+## 2026-12-01 — GitHub Actions checkout correction
+
+- The target repository uses Git SHA-256 object format. Standard `actions/checkout` initialized its local clone as SHA-1 and failed with `mismatched algorithms: client sha1; server sha256`.
+- Failed import runs did not copy upstream source. Their final logging step also reported a missing project log because the checkout had failed; no import was committed.
+- Workflow corrected to checkout upstream separately, initialize target clone with `git init --object-format=sha256`, fetch current `main`, copy source, commit, then run Gradle.
+- Build and import remain unverified until the corrected run completes.
