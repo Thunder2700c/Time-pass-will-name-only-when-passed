@@ -74,3 +74,11 @@ Some individual movement and aiming test programs were compiled in isolation. Ve
 - Failed import runs did not copy upstream source. Their final logging step also reported a missing project log because the checkout had failed; no import was committed.
 - Workflow corrected to checkout upstream separately, initialize target clone with `git init --object-format=sha256`, fetch current `main`, copy source, commit, then run Gradle.
 - Build and import remain unverified until the corrected run completes.
+
+## Baseline import activity
+
+- Upstream: https://github.com/codepdbh/revc-android-port-evolved/tree/miami
+- Upstream source commit: e1229d046146843f6f3c78710f7fecb88a796dc5
+- Imported native source, Android launcher, CMake/build files and populated vendor submodules.
+- Excluded upstream gamefiles/; no proprietary game data copied.
+- Import date: 2026-12-01T12:02:45Z
