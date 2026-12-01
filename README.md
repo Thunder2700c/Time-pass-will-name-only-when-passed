@@ -60,3 +60,8 @@ A source import is not a successful build. An APK is not a successful device tes
 
 - Commit: ce36e2fd16bb4d147e8d775909207a34e208d2016768468c22a4bab1b823f837
 - Next: untouched Android debug build, then S23 FE/Xclipse 920 test.
+
+## Latest Android baseline build
+
+- Debug build outcome: **failure**.
+- APK not confirmed. Inspect this workflow run's Gradle logs and fix the first build error.
