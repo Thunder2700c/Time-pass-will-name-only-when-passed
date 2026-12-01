@@ -4,7 +4,7 @@ A private-development, Android-first reVC-based engine project. Initial performa
 
 ## Project status
 
-**Bootstrap stage — no game engine has been integrated yet.** This repository currently holds the project's own specifications and native systems being developed independently before integration with a selected reVC base.
+**Active native gameplay-core development — reVC integration has not started yet.** Project-owned C++ gameplay modules are being implemented and host-tested while the Android upstream source and licensing are audited.
 
 ## Goals
 
@@ -36,10 +36,12 @@ A private-development, Android-first reVC-based engine project. Initial performa
 
 ## Planned milestones
 
-- [ ] M0 — repository bootstrap, architecture and source/license audit
-- [ ] M1 — build and run an unmodified Android reVC baseline on Xclipse 920
-- [ ] M2 — integrate and test movement features (swim, climb, crouch, free aim)
-- [ ] M3 — implement four-direction vehicle aiming
+- [x] M0 — repository bootstrap and initial architecture
+- [ ] M0.5 — upstream source/license audit (Android fork has no top-level LICENSE; permission remains unresolved)
+- [ ] M1 — build and run an Android reVC baseline on Xclipse 920
+- [x] M2-core — project-owned locomotion state machine prototype (host test passed; not yet wired to game ped)
+- [x] M3-core — four-sector drive-by aim selector prototype (host test passed; not yet wired to vehicle weapon/animation systems)
+- [ ] M2/M3 integration — connect movement and vehicle aiming to reVC gameplay systems
 - [ ] M4 — scalable rendering and Xclipse performance profile
 - [ ] M5 — persistent two-character squad possession prototype integrated with game entities
 - [ ] M6 — selected physics, vehicle and AI upgrades
