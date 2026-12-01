@@ -56,3 +56,13 @@ The following project-owned modules existed before the baseline import correctio
 - `engine/ai/NpcReaction.*`
 
 Some individual movement and aiming test programs were compiled in isolation. Vehicle damage and NPC reaction tests were added but have not been verified in this log. None of these systems is integrated into reVC gameplay. Preserve them, but do not prioritize them over the baseline build and Xclipse crash test.
+
+
+## 2026-12-01 — Import workflow first-run failure and correction
+
+- Actions run: https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641761323
+- Result: failed at the first checkout step, before upstream source checkout or any import/build operation.
+- Cause: the workflow was triggered on commit `2414224...`, but a subsequent workflow-file commit advanced `main` before checkout. The checkout action attempted to fetch the no-longer-tip event SHA and GitHub rejected it.
+- Correction: pin the first checkout to current branch `main`, then rerun on the next push.
+- Imported files: none from this failed run.
+- APK: not built.
