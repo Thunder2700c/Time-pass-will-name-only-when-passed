@@ -16,6 +16,7 @@ jobs:
       - name: Checkout this project
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
 
       - name: Checkout upstream Android reVC source
