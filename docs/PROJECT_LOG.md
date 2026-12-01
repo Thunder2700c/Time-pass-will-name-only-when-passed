@@ -82,3 +82,4 @@ Some individual movement and aiming test programs were compiled in isolation. Ve
 - Imported native source, Android launcher, CMake/build files and populated vendor submodules.
 - Excluded upstream gamefiles/; no proprietary game data copied.
 - Import date: 2026-12-01T12:02:45Z
+- Import commit in this repository: ce36e2fd16bb4d147e8d775909207a34e208d2016768468c22a4bab1b823f837
