@@ -1,0 +1,78 @@
+name: Import reVC Android baseline and build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import-and-build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this project
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Checkout upstream Android reVC source
+        uses: actions/checkout@v4
+        with:
+          repository: codepdbh/revc-android-port-evolved
+          ref: miami
+          path: upstream
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Import upstream engine and Android build files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs
+          cp upstream/README.md docs/UPSTREAM_README.md
+          rsync -a upstream/ ./ \
+            --exclude='.git' \
+            --exclude='.github/' \
+            --exclude='README.md' \
+            --exclude='gamefiles/'
+          {
+            echo
+            echo "## Imported upstream baseline"
+            echo
+            echo "- Source: https://github.com/codepdbh/revc-android-port-evolved"
+            echo "- Branch: miami"
+            echo "- Import source commit: e1229d046146843f6f3c78710f7fecb88a796dc5"
+            echo "- Imported Android launcher, C++ source, CMake/build configuration and checked-out vendor submodules."
+            echo "- Excluded upstream gamefiles/ to avoid copying game data/assets."
+            echo "- Import date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> docs/PROJECT_LOG.md
+          cat > /tmp/project-readme-note <<'EOF'
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Android reVC engine baseline"
+          git push
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Build untouched Android debug APK
+        working-directory: android/launcher
+        shell: bash
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace --parallel --build-cache
+
+      - name: Upload baseline APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: revc-android-baseline-debug
+          path: android/launcher/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
