@@ -1,0 +1,58 @@
+# Project Log
+
+This file is the persistent handoff record. Update it in the same commit as every meaningful change so a new chat can resume without relying on chat history.
+
+## 2026-12-01 — Correct the foundation and automate upstream source import
+
+### Decision
+The project must start from the real Android reVC engine. Standalone gameplay prototypes are secondary and must not be treated as a playable foundation.
+
+### Upstream inspected
+- Repository: https://github.com/codepdbh/revc-android-port-evolved
+- Branch: `miami`
+- Source commit observed: `e1229d046146843f6f3c78710f7fecb88a796dc5`
+- Android launcher: `android/launcher`
+- Native source: `src/`
+- Dependencies: `vendor/`, with git submodules for ogg, opus, opusfile and librw.
+- Root CMake and Android Gradle/CMake configuration are present.
+- Upstream includes `LICENSE.md`, which declares MIT with an additional Proof-of-Usage condition for automated/AI systems and requires repository credit plus a provenance hash.
+
+### Work initiated
+- Add a GitHub Actions import workflow to this repository.
+- Workflow checks out the current repository and upstream `miami` source with recursive submodules.
+- It copies upstream engine/build files into the repository, preserving this project's README, project log, custom `engine/` and `tests/` folders.
+- It deliberately excludes upstream `gamefiles/` so game data/proprietary assets are not copied into this repository.
+- It saves upstream README as `docs/UPSTREAM_README.md`.
+- It commits the imported source using this repository's Actions token.
+- Import workflow will not run again on its own bot commit.
+
+### Compliance note / blocker
+The upstream LICENSE.md requires an AI-use provenance row and a matching credit/hash in a shipped product. This agent cannot open a PR against upstream because it has no write permission there. That inability was disclosed to the user; the required upstream record remains outstanding and must be handled by an authorized contributor/operator before redistribution or release. The source import must not be represented as permission to redistribute Rockstar assets.
+
+### Current verification status
+- Source tree and repository metadata inspected.
+- Import workflow authored and committed: pending confirmation that GitHub Actions executed successfully.
+- Full source import: not yet confirmed.
+- Android build: not run.
+- APK: not built.
+- S23 FE/Xclipse 920 device test: not run.
+- Crash reproduction: not yet performed.
+
+### Next exact actions
+1. Confirm the import workflow completed successfully in GitHub Actions.
+2. Inspect imported root CMake, Android Gradle files, submodule state and upstream build instructions.
+3. Run the untouched `arm64-v8a` Android build in CI.
+4. Fix build failures without changing renderer/gameplay behaviour.
+5. Produce baseline APK artifact and have user install it on S23 FE.
+6. Ask user for startup/loading/crash logs and compare with baseline expectations.
+7. Only after baseline launch works, begin Xclipse crash diagnosis and then integrate gameplay modules.
+
+## Previous prototype work (not integrated)
+The following project-owned modules existed before the baseline import correction:
+- `engine/movement/CharacterLocomotion.*`
+- `engine/vehicle/DriveByAim.*`
+- `engine/squad/CharacterPossession.*`
+- `engine/vehicle/VehicleDamage.*`
+- `engine/ai/NpcReaction.*`
+
+Some individual movement and aiming test programs were compiled in isolation. Vehicle damage and NPC reaction tests were added but have not been verified in this log. None of these systems is integrated into reVC gameplay. Preserve them, but do not prioritize them over the baseline build and Xclipse crash test.
