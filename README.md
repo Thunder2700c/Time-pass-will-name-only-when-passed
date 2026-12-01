@@ -44,3 +44,8 @@ Every substantial code/import/build change must be recorded in [docs/PROJECT_LOG
 ## Important truth
 
 A source import is not a successful build. An APK is not a successful device test. Keep those statuses separate and never claim success without evidence.
+
+
+## Automation attempt log
+
+- 2026-12-01: First Actions run stopped before source checkout because the branch advanced while the workflow was starting and checkout tried to fetch the earlier event SHA. No upstream files were imported in that run. The workflow now explicitly checks out the current `main` branch before importing. See [the run log](https://github.com/Thunder2700c/Time-pass-will-name-only-when-passed/actions/runs/46641761323).
