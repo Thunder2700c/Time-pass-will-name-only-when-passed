@@ -1,23 +1,16 @@
 /*
   SINGH STUDIO RECORDS — site content
-  Add your own official video links below. Do not upload copyrighted songs here.
+  Add official video links below. Do not upload copyrighted songs here.
   Each release needs: title, artist, category, youtubeUrl.
 */
 window.SSR_CONFIG = {
   brand: "SINGH STUDIO RECORDS",
-  channelUrl: "",
+  channelUrl: "https://youtube.com/@singh_studio2601",
   socials: {
-    instagram: "",
-    youtube: ""
+    instagram: "https://www.instagram.com/singh_studio2601/",
+    youtube: "https://youtube.com/@singh_studio2601"
   },
   tracks: [
-    // Example:
-    // {
-    //   title: "Track title",
-    //   artist: "Karan Aujla",
-    //   category: "Punjabi / On repeat",
-    //   youtubeUrl: "https://www.youtube.com/watch?v=VIDEO_ID",
-    //   accent: "violet"
-    // }
+    // Add official YouTube video links here.
   ]
 };
