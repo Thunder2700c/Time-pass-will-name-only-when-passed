@@ -267,6 +267,15 @@
       channelLink.target = "_blank";
       channelLink.rel = "noopener noreferrer";
     }
+    const socials = config.socials || {};
+    [["#footer-youtube", socials.youtube], ["#footer-instagram", socials.instagram]].forEach(([selector, url]) => {
+      const link = $(selector);
+      if (link && url) {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+    });
   }
 
   function initMotion() {
